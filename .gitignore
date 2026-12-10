@@ -9,7 +9,7 @@
 *.p12
 *.key
 secrets/
-reports/
+/reports/
 .idea/
 .vscode/
 *.iml
