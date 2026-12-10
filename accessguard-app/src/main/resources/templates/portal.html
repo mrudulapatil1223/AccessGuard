@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AccessGuard</title><link rel="stylesheet" href="/style.css">
+<meta name="csrf" th:content="${_csrf.token}"><script defer src="/portal.js"></script></head>
+<body>
+<header><strong>AccessGuard</strong><span th:text="${actor.displayName + ' · ' + actor.role}"></span>
+<form method="post" th:action="@{/logout}"><button id="logout">Sign out</button></form></header>
+<div class="workspace"><nav aria-label="Workspace">
+<a th:each="item : ${navigation}" th:href="@{/portal/{item}(item=${item})}"
+   th:id="'nav-' + ${item}" th:text="${item}" th:aria-current="${item == page ? 'page' : null}"></a></nav>
+<main class="card" th:attr="data-page=${page}">
+<h1 th:text="${page}"></h1>
+<p th:if="${page == 'dashboard'}">Review your access and manage identity workflows.</p>
+<ul th:if="${page == 'dashboard'}"><li th:each="item : ${resources}">
+<a th:href="@{/api/resources/{item}(item=${item})}" th:text="${item}"></a></li></ul>
+<div id="records"></div><form id="operation" hidden></form><p id="feedback" role="status"></p>
+</main></div></body></html>

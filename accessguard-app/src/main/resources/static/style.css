@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #152b38; background: #eff5f6; font: 16px system-ui, sans-serif; }
+header { background: #102e3a; color: white; padding: 1rem 2rem; display: flex; align-items: center; gap: 1.2rem; }
+header strong { margin-right: auto; font-size: 1.35rem; }
+.workspace { display: grid; grid-template-columns: minmax(130px, 225px) minmax(0, 1fr); min-height: calc(100vh - 75px); }
+nav { background: #dcebee; padding: 1.2rem; }
+nav a { display: block; color: #173747; text-transform: capitalize; padding: .6rem .8rem; border-radius: .35rem; }
+nav a[aria-current] { background: #fff; font-weight: 700; }
+.card { background: white; margin: clamp(1rem, 4vw, 3rem); padding: clamp(1rem, 4vw, 2.5rem); border: 1px solid #d7e3e7; border-radius: .8rem; align-self: start; }
+.login { min-height: 100vh; display: grid; place-items: center; background: #dcebee; }
+.login .card { align-self: center; width: min(420px, 92vw); }
+h1 { text-transform: capitalize; margin-top: 0; }
+label { display: grid; gap: .3rem; margin: 1rem 0; max-width: 28rem; }
+input, select, button { font: inherit; padding: .55rem .75rem; border-radius: .35rem; border: 1px solid #63808d; }
+button { background: #11635a; color: #fff; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; overflow-wrap: anywhere; }
+td, th { padding: .6rem; border-bottom: 1px solid #d7e3e7; text-align: left; }
+#records { overflow-x: auto; }
+#login-error { color: #a12629; }

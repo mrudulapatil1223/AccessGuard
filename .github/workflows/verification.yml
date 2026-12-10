@@ -1,0 +1,62 @@
+name: AccessGuard verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      AG_TEST_DB_URL: jdbc:mysql://127.0.0.1:3307/accessguard
+      AG_TEST_DB_USER: accessguard
+      AG_TEST_DB_PASSWORD: local-demo-db-only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - run: cp .env.example .env
+      - run: docker compose up -d --build --wait
+      - run: curl --fail --silent http://127.0.0.1:8080/health
+      - run: mvn -B -ntp -pl automation-framework test -Dsuite=smoke
+      - if: success() || failure()
+        run: mvn -B -ntp -pl automation-framework test -Dsuite=regression
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: accessguard-reports
+          path: automation-framework/target/reports/
+      - if: always()
+        run: docker compose down
+  dependency-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - run: mvn -B -ntp package
+      - run: jar tf accessguard-app/target/accessguard-app-1.0.0.jar | tee bundled-jar.txt
+      - run: grep -Fx 'BOOT-INF/lib/tomcat-embed-core-11.0.30.jar' bundled-jar.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Scan Maven dependencies
+        run: |
+          mvn -B -ntp dependency:tree -DoutputType=json -DoutputFile=target/dependencies.json
+          node scripts/scan-maven.mjs target/osv-maven.json bundled-jar.txt accessguard-app/target/dependencies.json automation-framework/target/dependencies.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: accessguard-dependency-evidence
+          path: |
+            target/osv-maven.json
+            bundled-jar.txt

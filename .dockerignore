@@ -1,0 +1,7 @@
+**/target
+.mvn-local
+.git
+.env
+.env.*
+reports
+secrets

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | AccessGuard</title><link rel="stylesheet" href="/style.css"></head>
+<body class="login"><main class="card">
+<h1>AccessGuard</h1><p>Identity and access management</p>
+<p id="login-error" role="alert" th:if="${param.error}">Sign-in failed. Check your credentials.</p>
+<p id="signed-out" th:if="${param.logout}">You signed out.</p>
+<form method="post" th:action="@{/login}">
+<label>Username <input name="username" autocomplete="username"></label>
+<label>Password <input name="password" type="password" autocomplete="current-password"></label>
+<button>Sign in</button></form></main></body></html>
