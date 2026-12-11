@@ -1,5 +1,7 @@
 # AccessGuard – Enterprise Role-Based Access Control Automation Framework
 
+[![CI status](https://github.com/mrudulapatil1223/AccessGuard/actions/workflows/verification.yml/badge.svg?branch=main)](https://github.com/mrudulapatil1223/AccessGuard/actions/workflows/verification.yml)
+
 Developed by Mrudula Patil
 Copyright © 2026 Mrudula Patil. All rights reserved.
 
