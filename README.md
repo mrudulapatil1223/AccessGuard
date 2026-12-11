@@ -50,7 +50,7 @@ On 10 December 2026, the parallel regression on headless Chrome and MySQL 8.4.11
 ![Administrator dashboard](docs/evidence/portal.png)
 ![Regression report](docs/evidence/report.png)
 
-The executable JAR contains Tomcat 11.0.30 with Spring Boot 4.2.0 on Temurin 17.0.21.1. The build used Maven 3.10.2. The OSV scan checked 131 resolved or bundled dependency versions and returned zero findings. The GitHub Actions workflow passed schema validation. Local verification used native MySQL. Docker Compose was reviewed as configuration and Docker was unavailable on the verification machine. Firefox execution remains unverified because Firefox was unavailable.
+The executable JAR contains Tomcat 11.0.30 with Spring Boot 4.2.0 on Java 17. Local verification used native MySQL. In the 11 December 2026 GitHub Actions run, Docker Compose started MySQL and the application. Headless Chrome and Firefox each passed 5 smoke and 59 regression tests and uploaded HTML and Excel reports. The dependency job passed both unit tests, and OSV reported zero findings across 131 resolved or bundled dependency versions. [View the hosted run](https://github.com/mrudulapatil1223/AccessGuard/actions/runs/48737638187).
 
 ## Interview walkthrough
 
